@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { clinicData, getInstantReply } from "@/lib/clinicData";
 import ClinicInfoSheet from "@/components/ClinicInfoSheet";
+import PricingModal from "@/components/PricingModal";
 import PwaInstallButton from "@/components/PwaInstallButton";
 import {
   CalendarIcon,
@@ -87,6 +88,7 @@ export default function ChatWidget() {
   const [usedQuickIds, setUsedQuickIds] = useState([]);
   const [cooldown, setCooldown] = useState(0);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [pricingOpen, setPricingOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
 
   // Voice input state (Web Speech API — free, ₹0)
@@ -668,20 +670,39 @@ export default function ChatWidget() {
 
           <p className="mt-1.5 text-center text-[10px] text-[#667781]">
             Powered by{" "}
-            <a
-              href={clinicData.creator.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline decoration-black/20 underline-offset-2 transition hover:opacity-80"
-              style={{ color: "var(--brand-primary)" }}
-            >
-              {clinicData.creator.name}
-            </a>
+            {clinicData.creator.showPricingModal ? (
+              <button
+                type="button"
+                onClick={() => setPricingOpen(true)}
+                className="font-semibold underline decoration-black/20 underline-offset-2 transition hover:opacity-80"
+                style={{ color: "var(--brand-primary)" }}
+              >
+                {clinicData.creator.name}
+              </button>
+            ) : (
+              <a
+                href={clinicData.creator.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline decoration-black/20 underline-offset-2 transition hover:opacity-80"
+                style={{ color: "var(--brand-primary)" }}
+              >
+                {clinicData.creator.name}
+              </a>
+            )}
           </p>
         </footer>
 
         {/* Slide-up Clinic Info & Doctors Drawer */}
         <ClinicInfoSheet open={infoOpen} onClose={() => setInfoOpen(false)} />
+
+        {/* Sleek Arqum AI Pricing Modal */}
+        {clinicData.creator.showPricingModal && (
+          <PricingModal
+            open={pricingOpen}
+            onClose={() => setPricingOpen(false)}
+          />
+        )}
       </div>
     </main>
   );
