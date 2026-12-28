@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { clinicData, getInstantReply } from "@/lib/clinicData";
 import ClinicInfoSheet from "@/components/ClinicInfoSheet";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import {
   CalendarIcon,
   CheckCircleIcon,
@@ -439,6 +440,7 @@ export default function ChatWidget() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <PwaInstallButton />
             <button
               type="button"
               onClick={resetChat}

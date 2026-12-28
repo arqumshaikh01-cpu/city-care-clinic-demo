@@ -4,6 +4,15 @@ import { clinicData } from "@/lib/clinicData";
 export const metadata = {
   title: `${clinicData.fullTitle} — AI Receptionist`,
   description: `24/7 digital receptionist for ${clinicData.fullTitle}. Check OPD timings, fees, doctors, location, and appointment details.`,
+  appleWebApp: {
+    capable: true,
+    title: clinicData.businessName,
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/icon-192.png",
+  },
 };
 
 export const viewport = {
