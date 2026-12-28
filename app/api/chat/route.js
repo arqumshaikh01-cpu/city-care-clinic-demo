@@ -26,23 +26,31 @@ function getGeminiConfig() {
   return { apiKey, model };
 }
 
-// Exclude UI-only theme/visual fields to save free-tier tokens
+// Exclude UI-only theme/creator/image fields to save free-tier tokens
 const businessFacts = {
   businessName: clinicData.businessName,
   city: clinicData.city,
   fullTitle: clinicData.fullTitle,
   category: clinicData.category,
   phone: clinicData.phone,
+  emergencyNote: clinicData.emergencyNote,
   address: clinicData.address,
   landmark: clinicData.landmark,
   parking: clinicData.parking,
+  facilities: clinicData.facilities,
   mapsUrl: clinicData.mapsUrl,
   doctors: clinicData.doctors.map(({ initials, photoUrl, ...rest }) => rest),
   weeklyOff: clinicData.weeklyOff,
   fees: clinicData.fees,
+  insurance: clinicData.insurance,
   services: clinicData.services,
+  diagnostics: clinicData.diagnostics,
+  preTestPrep: clinicData.preTestPrep,
   bookingProcess: clinicData.bookingProcess,
+  waitingTimeNote: clinicData.waitingTimeNote,
+  documentsToBring: clinicData.documentsToBring,
   faqs: clinicData.faqs,
+  neverGuessTopics: clinicData.neverGuessTopics,
 };
 
 const SYSTEM_INSTRUCTION = `You are the polite, helpful 24/7 AI digital receptionist for "${clinicData.fullTitle}".
@@ -189,7 +197,7 @@ export async function POST(request) {
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
         temperature: 0.3,
-        maxOutputTokens: 240,
+        maxOutputTokens: 260,
       },
     });
 

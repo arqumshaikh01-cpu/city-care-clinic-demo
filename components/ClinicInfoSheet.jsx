@@ -114,6 +114,7 @@ export default function ClinicInfoSheet({ open, onClose }) {
                         </p>
                         <p className="truncate text-[11.5px] text-[#54656f]">
                           {doc.qualification}
+                          {doc.experience ? ` • ${doc.experience}` : ""}
                         </p>
                       </div>
                     </div>
@@ -160,6 +161,11 @@ export default function ClinicInfoSheet({ open, onClose }) {
             <p className="mt-0.5 text-[12.5px] text-[#111b21]">
               <strong>Follow-up:</strong> {clinicData.fees.followUp}
             </p>
+            {clinicData.fees.seniorDiscount && (
+              <p className="mt-1 text-[11.5px] text-[#3b4a54]">
+                <strong>Discount:</strong> {clinicData.fees.seniorDiscount}
+              </p>
+            )}
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {clinicData.paymentList.map((mode) => (
                 <span
@@ -192,6 +198,40 @@ export default function ClinicInfoSheet({ open, onClose }) {
               {clinicData.weeklyOff}
             </p>
           </section>
+
+          {/* Lab & Diagnostics */}
+          {clinicData.diagnostics && (
+            <section className="rounded-2xl border border-black/5 bg-white p-3.5 shadow-sm">
+              <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#54656f]">
+                Lab Tests & Reports
+              </h3>
+              <p className="text-[12px] text-[#3b4a54]">
+                {clinicData.diagnostics.reportTiming}
+              </p>
+              <p className="mt-1 text-[12px] text-[#3b4a54]">
+                <strong>Home Sample:</strong> {clinicData.diagnostics.homeSample}
+              </p>
+            </section>
+          )}
+
+          {/* Facilities */}
+          {clinicData.facilities?.length > 0 && (
+            <section className="rounded-2xl border border-black/5 bg-white p-3.5 shadow-sm">
+              <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#54656f]">
+                Facilities
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {clinicData.facilities.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-lg bg-[#f3f5f4] px-2.5 py-1 text-[11.5px] font-medium text-[#3b4a54]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Services */}
           <section className="rounded-2xl border border-black/5 bg-white p-3.5 shadow-sm">
